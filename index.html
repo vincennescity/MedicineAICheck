@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediGuardian - AI-Powered Medication Safety</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: white;
+            color: #2C3E50;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: #2C3E50;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .header .tagline {
+            font-size: 1.5em;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .hero-content h2 {
+            font-size: 2.2em;
+            color: #2C3E50;
+            margin-bottom: 25px;
+        }
+
+        .hero-content p {
+            font-size: 1.4em;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .hero-video {
+            background: #E3F2FD;
+            border-radius: 16px;
+            padding: 100px 40px;
+            text-align: center;
+            border: 2px solid #2C3E50;
+        }
+
+        .hero-video .placeholder {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .hero-video p {
+            font-size: 1.3em;
+            color: #2C3E50;
+        }
+
+        .demo-section {
+            background: #E3F2FD;
+            padding: 60px 40px;
+            border-radius: 16px;
+            margin-bottom: 80px;
+            border: 2px solid #2C3E50;
+        }
+
+        .demo-section h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2C3E50;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-field label {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #2C3E50;
+        }
+
+        .input-field select {
+            padding: 18px;
+            font-size: 1.3em;
+            border: 2px solid #2C3E50;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .check-button {
+            background: #2C3E50;
+            color: white;
+            border: none;
+            padding: 22px 60px;
+            font-size: 1.5em;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto 40px auto;
+            transition: background 0.3s;
+        }
+
+        .check-button:hover {
+            background: #1a252f;
+        }
+
+        .ai-output {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            border: 3px solid #2C3E50;
+            min-height: 200px;
+        }
+
+        .ai-output h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2C3E50;
+        }
+
+        .ai-output p {
+            font-size: 1.3em;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .how-it-works {
+            margin-bottom: 80px;
+        }
+
+        .how-it-works h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #2C3E50;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 40px 20px;
+            background: #E3F2FD;
+            border-radius: 16px;
+            border: 2px solid #2C3E50;
+        }
+
+        .step-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            color: #2C3E50;
+        }
+
+        .step p {
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        .footer {
+            background: #2C3E50;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .generate-card-button {
+            background: white;
+            color: #2C3E50;
+            border: none;
+            padding: 22px 60px;
+            font-size: 1.5em;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .generate-card-button:hover {
+            background: #E3F2FD;
+        }
+
+        .footer p {
+            color: white;
+            font-size: 1.2em;
+            margin-top: 30px;
+            opacity: 0.9;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ff9800;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .warning strong {
+            color: #ff6f00;
+            font-size: 1.2em;
+        }
+
+        .safe {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+
+        .safe strong {
+            color: #155724;
+        }
+
+        @media (max-width: 968px) {
+            .hero, .input-group, .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .header .tagline {
+                font-size: 1.2em;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛡️ MediGuardian</h1>
+        <p class="tagline">AI-Powered Medication Safety for Seniors</p>
+    </div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h2>The Problem</h2>
+                <p>Many seniors take multiple medications daily, but understanding drug interactions can be confusing and overwhelming. Dangerous combinations can lead to serious health risks.</p>
+                <p style="margin-top: 20px;"><strong>MediGuardian makes it simple and safe.</strong></p>
+            </div>
+            <div class="hero-video">
+                <iframe width="100%" height="315" src="https://www.youtube.com/embed/fThPC-YRloY?si=-x5Obx3sX8PDc6Li" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius: 8px;"></iframe>
+            </div>
+        </div>
+
+        <!-- Live Demo Section -->
+        <div class="demo-section">
+            <h2>Try It Now - Check Your Medications</h2>
+            <iframe src="https://udify.app/chatbot/VuXre02ld7SmNXFj" style="width: 100%; height: 100%; min-height: 700px" frameborder="0" allow="microphone"></iframe>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="how-it-works">
+            <h2>How MediGuardian Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">🎤</div>
+                    <h3>1. Easy Input</h3>
+                    <p>Tell us your medications using voice or by selecting from a list. Simple and fast.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🧠</div>
+                    <h3>2. AI Analysis</h3>
+                    <p>Our AI instantly checks for interactions using the latest medical data.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">✅</div>
+                    <h3>3. Clear Results</h3>
+                    <p>Get simple, easy-to-read safety information you can trust.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <button class="generate-card-button" onclick="generateCard()">📄 Generate Safety Card</button>
+        <p>Get a printable safety card with all your medications and interactions</p>
+    </div>
+
+    <script>
+        function checkSafety() {
+            const med1 = document.getElementById('med1').value;
+            const med2 = document.getElementById('med2').value;
+            const output = document.getElementById('aiOutput');
+
+            if (!med1 || !med2) {
+                output.innerHTML = `
+                    <h3>🤖 AI Explanation</h3>
+                    <p>Please select both medications to check for interactions.</p>
+                `;
+                return;
+            }
+
+            if (med1 === med2) {
+                output.innerHTML = `
+                    <h3>🤖 AI Explanation</h3>
+                    <p>You've selected the same medication twice. Please choose two different medications to check for interactions.</p>
+                `;
+                return;
+            }
+
+            // Simulated interaction checking logic
+            const dangerousPairs = [
+                ['Warfarin', 'Ibuprofen'],
+                ['Warfarin', 'Aspirin'],
+                ['Ibuprofen', 'Aspirin']
+            ];
+
+            const isDangerous = dangerousPairs.some(pair => 
+                (pair[0] === med1 && pair[1] === med2) || 
+                (pair[0] === med2 && pair[1] === med1)
+            );
+
+            if (isDangerous) {
+                output.innerHTML = `
+                    <h3>🤖 AI Explanation</h3>
+                    <div class="warning">
+                        <p><strong>⚠️ CAUTION NEEDED</strong></p>
+                        <p style="margin-top: 15px; font-size: 1.2em;">Taking <strong>${med1}</strong> and <strong>${med2}</strong> together may increase your risk of bleeding.</p>
+                        <p style="margin-top: 15px; font-size: 1.2em;"><strong>What to do:</strong> Talk to your doctor or pharmacist before taking these medications together. They may need to adjust your doses or suggest alternatives.</p>
+                    </div>
+                `;
+            } else {
+                output.innerHTML = `
+                    <h3>🤖 AI Explanation</h3>
+                    <div class="safe">
+                        <p><strong>✅ GENERALLY SAFE</strong></p>
+                        <p style="margin-top: 15px; font-size: 1.2em;">Taking <strong>${med1}</strong> and <strong>${med2}</strong> together appears to be safe based on current medical knowledge.</p>
+                        <p style="margin-top: 15px; font-size: 1.2em;"><strong>Remember:</strong> Always inform your doctor about all medications you're taking, including over-the-counter drugs and supplements.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function generateCard() {
+            alert('🎉 Safety Card Feature\n\nThis would generate a printable card with:\n\n• All your medications\n• Known interactions\n• Important reminders\n• Emergency contact information\n\nPerfect to keep in your wallet or give to caregivers!');
+        }
+    </script>
+</body>
+</html>
